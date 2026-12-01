@@ -1,10 +1,11 @@
-import { AudioLines, Download, Globe2, MessageCircle, Search, Workflow } from 'lucide-react';
+import { AudioLines, Globe2, MessageCircle, Search, Workflow } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { brand } from '@/lib/config';
 import { getEmailConfig } from '@/lib/email';
 import ContactForm from './ContactForm';
+import ProposalLink from './ProposalLink';
 import '@fontsource-variable/dm-sans';
 import styles from './home.module.css';
 
@@ -37,21 +38,6 @@ const services = [
     detail: 'Pilares de contenido, calendario inicial y ejemplos de textos o guiones.',
   },
 ];
-
-function ProposalDownload({ service, fileId }: { service: string; fileId: string }) {
-  return (
-    <a
-      className={styles.proposalDownload}
-      href={`https://drive.google.com/uc?export=download&id=${fileId}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Descargar propuesta de ${service} (PDF, abre en una pestaña nueva)`}
-    >
-      <Download size={17} aria-hidden="true" />
-      Descargar propuesta
-    </a>
-  );
-}
 
 export default function Page() {
   const contact = getEmailConfig();
@@ -98,7 +84,7 @@ export default function Page() {
                 <Globe2 size={30} strokeWidth={1.5} aria-hidden="true" />
                 <h3>Desarrollo web</h3>
                 <p>Diseñamos landings, webs comerciales, catálogos y tiendas online adaptadas a celulares. Podemos sumar reservas o un canal de consultas según cómo trabajás.</p>
-                <ProposalDownload service="Desarrollo web" fileId="1tDHdT2FqgS6wmepX41LjEPW37Xz-Mb5z" />
+                <ProposalLink className={styles.proposalDownload} fileId="1tDHdT2FqgS6wmepX41LjEPW37Xz-Mb5z" service="Desarrollo web" />
                 <p className={styles.storeLink}><Link href="/tiendas-online">Conocé el servicio de creación de tiendas online</Link></p>
               </div>
               <ul>
@@ -116,7 +102,7 @@ export default function Page() {
                   <p>{description}</p>
                   <p className={styles.serviceDetail}>{detail}</p>
                   <Link className={styles.serviceLink} href={href}>Ver detalles de {name}</Link>
-                  <ProposalDownload service={name} fileId={proposalId} />
+                  <ProposalLink className={styles.proposalDownload} fileId={proposalId} service={name} />
                 </article>
               ))}
             </div>

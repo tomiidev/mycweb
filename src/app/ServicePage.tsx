@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Download } from 'lucide-react';
+import ProposalLink from './ProposalLink';
 import '@fontsource-variable/dm-sans';
 import styles from './home.module.css';
 
@@ -53,14 +53,7 @@ export default function ServicePage({ service }: { service: ServiceDetails }) {
           <p className={styles.intro}>{service.description}</p>
           <div className={styles.actions}>
             <Link className={styles.button} href="/#contacto">Consultá por el servicio</Link>
-            <a
-              className={styles.secondary}
-              href={`https://drive.google.com/uc?export=download&id=${service.proposalId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Download size={17} aria-hidden="true" /> Descargar propuesta (PDF)
-            </a>
+            <ProposalLink className={styles.secondary} fileId={service.proposalId} service={service.heading} />
           </div>
         </section>
 
